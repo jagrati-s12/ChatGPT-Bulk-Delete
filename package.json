@@ -1,0 +1,8 @@
+{
+  "name": "chatgpt-bulk-delete",
+  "private": true,
+  "version": "1.0.1",
+  "scripts": {
+    "test": "node --test"
+  }
+}

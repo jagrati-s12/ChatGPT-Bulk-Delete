@@ -1,0 +1,15 @@
+# Build artifacts
+dist/
+*.zip
+
+# Dependencies
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Logs
+*.log

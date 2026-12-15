@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT Bulk Delete</title>
+  <style>
+    body { max-width: 760px; margin: 48px auto; padding: 0 20px; background:#f7f7f8; color:#242424; font:16px/1.55 system-ui,sans-serif; }
+    code { background:#e9e9eb; border-radius:4px; padding:2px 5px; }
+    .note { border-left:4px solid #d14343; background:#fff; padding:12px 16px; }
+  </style>
+</head>
+<body>
+  <h1>ChatGPT Bulk Delete</h1>
+  <p>A Manifest V3 extension that lets you select visible ChatGPT conversations, then archive or delete them in a confirmed batch.</p>
+
+  <h2>Features</h2>
+  <ul>
+    <li>Checkbox next to every loaded conversation</li>
+    <li>Select visible conversations, clear a selection, or Shift-click a range</li>
+    <li>Archive and delete actions with progress and per-chat error handling</li>
+    <li>Stop an in-progress batch; remaining chats stay selected</li>
+    <li>A confirmation dialog before every destructive action</li>
+    <li>No data collection and no unnecessary extension permissions</li>
+  </ul>
+
+  <h2>Install locally</h2>
+  <ol>
+    <li>Open <code>chrome://extensions</code>.</li>
+    <li>Turn on Developer mode.</li>
+    <li>Select <strong>Load unpacked</strong> and choose this project folder.</li>
+    <li>Open <code>https://chatgpt.com</code>, then click the extension icon in the browser toolbar to show the panel.</li>
+  </ol>
+
+  <p class="note"><strong>Important:</strong> test with an unimportant chat first. ChatGPT can change its internal web API or sidebar markup; the extension keeps failed chats selected so they can be retried instead of claiming they were changed.</p>
+</body>
+</html>
