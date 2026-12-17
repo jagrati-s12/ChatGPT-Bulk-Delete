@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="100%" height="340" role="img" aria-label="ChatGPT Bulk Delete Interactive Flow Animation">
+  <rect width="820" height="340" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Left: Simulated ChatGPT Sidebar -->
+  <rect x="24" y="22" width="320" height="296" rx="12" fill="#171717" stroke="#2f2f2f" stroke-width="1.5"/>
+
+  <!-- Panel Header -->
+  <rect x="38" y="36" width="292" height="96" rx="8" fill="#262626" stroke="#3f3f46" stroke-width="1"/>
+  <rect x="48" y="46" width="272" height="26" rx="6" fill="#10a37f"/>
+  <text x="184" y="63" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700">
+    ✕ Exit Bulk Select
+  </text>
+
+  <!-- Action Buttons -->
+  <rect x="48" y="79" width="132" height="24" rx="6" fill="#ef4444">
+    <animate attributeName="fill" values="#ef4444;#ef4444;#b91c1c;#ef4444" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="114" y="95" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700">
+    Delete (3)
+  </text>
+
+  <rect x="188" y="79" width="132" height="24" rx="6" fill="#3b82f6"/>
+  <text x="254" y="95" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700">
+    Archive (3)
+  </text>
+
+  <!-- Animated Progress Bar -->
+  <rect x="48" y="112" width="272" height="6" rx="3" fill="#3f3f46"/>
+  <rect x="48" y="112" width="0" height="6" rx="3" fill="#10a37f">
+    <animate attributeName="width" values="0;0;90;180;272;272;0" dur="6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Sidebar Chat Rows -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#e5e7eb">
+    <!-- Row 1 (Selected & Deleted) -->
+    <g>
+      <animate attributeName="opacity" values="1;1;1;0.15;0.15;1" dur="6s" repeatCount="indefinite"/>
+      <rect x="38" y="146" width="292" height="34" rx="6" fill="#212121"/>
+      <rect x="50" y="156" width="14" height="14" rx="3" fill="#ef4444"/>
+      <path d="M53 163 l2.5 2.5 l5 -5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <text x="74" y="168">Old Python debug thread</text>
+    </g>
+
+    <!-- Row 2 (Selected & Deleted) -->
+    <g>
+      <animate attributeName="opacity" values="1;1;1;0.15;0.15;1" dur="6s" repeatCount="indefinite"/>
+      <rect x="38" y="188" width="292" height="34" rx="6" fill="#212121"/>
+      <rect x="50" y="198" width="14" height="14" rx="3" fill="#ef4444"/>
+      <path d="M53 205 l2.5 2.5 l5 -5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <text x="74" y="210">Draft email ideas</text>
+    </g>
+
+    <!-- Row 3 (Selected & Deleted) -->
+    <g>
+      <animate attributeName="opacity" values="1;1;1;0.15;0.15;1" dur="6s" repeatCount="indefinite"/>
+      <rect x="38" y="230" width="292" height="34" rx="6" fill="#212121"/>
+      <rect x="50" y="240" width="14" height="14" rx="3" fill="#ef4444"/>
+      <path d="M53 247 l2.5 2.5 l5 -5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <text x="74" y="252">Quick SQL query help</text>
+    </g>
+
+    <!-- Row 4 (Kept) -->
+    <g>
+      <rect x="38" y="272" width="292" height="34" rx="6" fill="#212121"/>
+      <rect x="50" y="282" width="14" height="14" rx="3" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+      <text x="74" y="294" fill="#9ca3af">Important project notes</text>
+    </g>
+  </g>
+
+  <!-- Right: Step-by-Step Workflow -->
+  <g transform="translate(380, 34)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="0" y="20" fill="#f8fafc" font-size="20" font-weight="700">How It Works</text>
+
+    <g transform="translate(0, 48)">
+      <circle cx="14" cy="14" r="14" fill="#10a37f"/>
+      <text x="14" y="19" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">1</text>
+      <text x="40" y="13" fill="#f1f5f9" font-size="14" font-weight="600">Click the toolbar icon</text>
+      <text x="40" y="31" fill="#94a3b8" font-size="12">Activates only on the current ChatGPT tab.</text>
+    </g>
+
+    <g transform="translate(0, 112)">
+      <circle cx="14" cy="14" r="14" fill="#3b82f6"/>
+      <text x="14" y="19" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2</text>
+      <text x="40" y="13" fill="#f1f5f9" font-size="14" font-weight="600">Select chats (Shift+Click for range)</text>
+      <text x="40" y="31" fill="#94a3b8" font-size="12">Pick individual threads or use Select All.</text>
+    </g>
+
+    <g transform="translate(0, 176)">
+      <circle cx="14" cy="14" r="14" fill="#ef4444"/>
+      <text x="14" y="19" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">3</text>
+      <text x="40" y="13" fill="#f1f5f9" font-size="14" font-weight="600">Confirm Delete or Archive</text>
+      <text x="40" y="31" fill="#94a3b8" font-size="12">Two-step confirmation + live progress + Stop button.</text>
+    </g>
+
+    <rect x="0" y="240" width="404" height="36" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="16" y="263" fill="#8b949e" font-size="12">
+      🔒 100% local in your browser — no external servers or tracking.
+    </text>
+  </g>
+</svg>

@@ -1,39 +1,96 @@
-# ChatGPT Bulk Delete
+<div align="center">
 
-A lightweight Manifest V3 Chrome extension to select multiple ChatGPT conversations in the sidebar and **bulk delete** or **bulk archive** them.
+![ChatGPT Bulk Delete Banner](assets/banner.svg)
 
-## Features
-- **On-Demand Activation (`activeTab`)**: No persistent background access — activates only when you click the extension icon on `chatgpt.com` or `chat.openai.com`.
-- **Bulk Select Mode**: Adds checkboxes to sidebar conversations without triggering navigation on click.
-- **Range Selection**: Hold `Shift` + click to select or deselect a range of chats.
-- **Select All / Deselect All**: Quickly toggle all currently loaded chats in the sidebar.
-- **Bulk Delete & Bulk Archive**: Two-step inline confirmation, rate-limit handling, progress bar, and a **Stop** button.
-- **Privacy-First**: No analytics, no external servers, no `chrome.storage`, and no `innerHTML` injection.
+<br/>
 
-## Local Installation (Developer Mode)
-1. Clone this repository.
-2. Open `chrome://extensions/` in Chrome and enable **Developer mode** (top-right).
-3. Click **Load unpacked** and select this folder.
-4. Open [chatgpt.com](https://chatgpt.com/) and click the **ChatGPT Bulk Delete** icon in Chrome's toolbar.
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-10a37f?style=for-the-badge&logo=googlechrome&logoColor=white)](manifest.json)
+[![Permissions](https://img.shields.io/badge/Permissions-activeTab%20%2B%20scripting-3b82f6?style=for-the-badge)](manifest.json)
+[![Privacy](https://img.shields.io/badge/Privacy-Zero%20Tracking-ef4444?style=for-the-badge)](PRIVACY.md)
+[![Install](https://img.shields.io/badge/Install-Free%20via%20GitHub-18181b?style=for-the-badge&logo=github)](https://github.com/jagrati-s12/ChatGPT-Bulk-Delete)
 
-## Testing
-Run the test suite with Node.js:
+<p><strong>A fast, privacy-first Chrome extension to bulk select, archive, or delete ChatGPT conversations — 100% free via GitHub.</strong></p>
+
+</div>
+
+---
+
+## ✨ Live Preview
+
+<div align="center">
+
+![ChatGPT Bulk Delete Demo](assets/demo.svg)
+
+</div>
+
+---
+
+## 🚀 Features
+
+| Feature | What it does |
+| :--- | :--- |
+| **☑️ Bulk Select Mode** | Adds checkboxes next to sidebar chats without triggering navigation when clicked. |
+| **⇧ Shift + Click Range** | Select or deselect a whole range of chats in two clicks. |
+| **📋 Select All / Deselect All** | Toggle every currently loaded conversation in the sidebar at once. |
+| **🗑️ Bulk Delete & 📦 Archive** | Delete (`is_visible: false`) or safely archive (`is_archived: true`) in batches. |
+| **🛡️ Two-Step Confirmation** | Requires a second click (`Confirm Delete` / `Confirm Archive`) before running. |
+| **⏹️ Stop & Progress Bar** | Live progress bar with a **Stop** button and automatic `429` rate-limit backoff. |
+
+---
+
+## 🔒 Privacy & Security First
+
+- **On-Demand Only (`activeTab` + `scripting`)**: No persistent background scripts running on every page — activates **only** when you click the extension icon on `chatgpt.com` or `chat.openai.com`.
+- **Zero Data Collection**: No analytics, no `chrome.storage`, no external servers, and no `eval()`.
+- **Safe Token & DOM Handling**: Uses `cache: 'no-store'`, validates conversation IDs, clears the in-memory session token immediately in `finally`, and avoids `innerHTML`.
+
+---
+
+## 💻 Install Free in Chrome (No Store Required)
+
+1. **Download this repo**: Click **Code → Download ZIP** on GitHub (and unzip it), or clone it:
+   ```bash
+   git clone https://github.com/jagrati-s12/ChatGPT-Bulk-Delete.git
+   ```
+2. Open **`chrome://extensions/`** in Chrome (or Edge/Brave).
+3. Turn on **Developer mode** (top-right toggle).
+4. Click **Load unpacked** and select the downloaded project folder.
+5. Open **[chatgpt.com](https://chatgpt.com/)**, click the **cat icon** in your browser toolbar, and start selecting chats!
+
+> **Tip:** ChatGPT lazy-loads older chats when you scroll. Scroll down the sidebar first if you want to select older conversations.
+
+---
+
+## 🧪 Development & Tests
+
+Run the automated security/manifest tests:
 
 ```bash
-npm test
+node --test
 ```
 
-## Packaging for Chrome Web Store
-Run the packaging script from PowerShell:
+Build a clean runtime `.zip` (optional):
 
 ```powershell
 ./package.ps1
 ```
 
-This creates `dist/chatgpt-bulk-delete-v<version>.zip` containing only the runtime extension files (`manifest.json`, `background.js`, `content.js`, `styles.css`, and `icons/`).
+---
 
-### Chrome Web Store Submission Checklist
-1. Register a [Chrome Web Store Developer](https://chrome.google.com/webstore/devconsole) account.
-2. Upload the generated `.zip` from `dist/`.
-3. Add store screenshots (1280×800 or 640×400) and reference [PRIVACY.md](PRIVACY.md).
-4. Declare single purpose: *Bulk select, archive, and delete ChatGPT conversations from the sidebar.*
+## 📁 Project Structure
+
+```text
+├── assets/
+│   ├── banner.svg          # Animated hero banner
+│   └── demo.svg            # Animated workflow preview
+├── icons/                  # 16x16, 48x48, 128x128 extension icons
+├── test/
+│   └── security.test.mjs   # Manifest & static security tests
+├── background.js           # On-demand activeTab injector
+├── content.js              # Sidebar selection UI & batch API runner
+├── styles.css              # Extension UI styles
+├── manifest.json           # Manifest V3 config
+├── package.ps1             # Runtime zip packager
+├── PRIVACY.md              # Privacy policy
+└── SECURITY.md             # Security notes
+```
