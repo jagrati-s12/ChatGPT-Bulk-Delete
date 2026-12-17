@@ -16,4 +16,4 @@ ChatGPT's web endpoints and markup are not public APIs. A ChatGPT update can bre
 
 ## Vulnerability reports
 
-Before publishing, replace this section with a monitored security-contact email address.
+Please report security issues privately via GitHub Security Advisories (`https://github.com/jagrati-s12/ChatGPT-Bulk-Delete/security/advisories/new`) or open an issue at `https://github.com/jagrati-s12/ChatGPT-Bulk-Delete/issues`.
