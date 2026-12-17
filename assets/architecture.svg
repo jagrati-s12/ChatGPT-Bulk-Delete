@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="100%" height="390" role="img" aria-label="Animated Code Flow of ChatGPT Bulk Delete">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="390" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="450" y="34" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700">
+    Under the Hood — How the Code Flows
+  </text>
+  <text x="450" y="54" text-anchor="middle" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">
+    Zero background tracking · On-demand injection · In-memory token cleared in finally
+  </text>
+
+  <!-- Animated Connector Paths (Row 1: 1 -> 2 -> 3) -->
+  <path id="p12" d="M 275 135 L 330 135" stroke="#10a37f" stroke-width="2.5" stroke-dasharray="6 6" fill="none">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path id="p23" d="M 570 135 L 625 135" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="6 6" fill="none">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Animated Connector Path (3 down to 4, then 4 -> 5) -->
+  <path id="p34" d="M 745 205 L 745 235 L 210 235 L 210 255" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 6" fill="none">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <path id="p45" d="M 430 310 L 490 310" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 6" fill="none">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Moving Data Pulses -->
+  <circle r="4.5" fill="#34d399" filter="url(#softGlow)">
+    <animateMotion dur="1.2s" repeatCount="indefinite" path="M 275 135 L 330 135"/>
+  </circle>
+  <circle r="4.5" fill="#60a5fa" filter="url(#softGlow)">
+    <animateMotion dur="1.2s" repeatCount="indefinite" path="M 570 135 L 625 135"/>
+  </circle>
+  <circle r="4.5" fill="#fbbf24" filter="url(#softGlow)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 745 205 L 745 235 L 210 235 L 210 255"/>
+  </circle>
+  <circle r="4.5" fill="#f87171" filter="url(#softGlow)">
+    <animateMotion dur="1.2s" repeatCount="indefinite" path="M 430 310 L 490 310"/>
+  </circle>
+
+  <!-- Node 1: background.js -->
+  <g transform="translate(35, 75)">
+    <rect width="240" height="125" rx="12" fill="url(#cardBg)" stroke="#10a37f" stroke-width="1.5"/>
+    <rect x="12" y="12" width="108" height="22" rx="6" fill="#10a37f" fill-opacity="0.2"/>
+    <text x="66" y="27" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">background.js</text>
+    <text x="14" y="54" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">1. User Clicks Icon</text>
+    <text x="14" y="74" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">Checks ALLOWED_ORIGINS.</text>
+    <text x="14" y="92" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">Uses activeTab + scripting</text>
+    <text x="14" y="110" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">to inject CSS &amp; content.js.</text>
+  </g>
+
+  <!-- Node 2: content.js UI -->
+  <g transform="translate(330, 75)">
+    <rect width="240" height="125" rx="12" fill="url(#cardBg)" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="12" y="12" width="96" height="22" rx="6" fill="#3b82f6" fill-opacity="0.2"/>
+    <text x="60" y="27" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="11" font-weight="700">content.js</text>
+    <text x="14" y="54" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">2. Mount UI &amp; Select</text>
+    <text x="14" y="74" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">Finds sidebar (or floating).</text>
+    <text x="14" y="92" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">Adds checkboxes to /c/ links</text>
+    <text x="14" y="110" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">&amp; tracks IDs in selectedIds.</text>
+  </g>
+
+  <!-- Node 3: Auth Session -->
+  <g transform="translate(625, 75)">
+    <rect width="240" height="125" rx="12" fill="url(#cardBg)" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="12" y="12" width="134" height="22" rx="6" fill="#f59e0b" fill-opacity="0.2"/>
+    <text x="79" y="27" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11" font-weight="700">/api/auth/session</text>
+    <text x="14" y="54" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">3. Confirm &amp; Auth</text>
+    <text x="14" y="74" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">2-click inline confirmation.</text>
+    <text x="14" y="92" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">Fetches Bearer token with</text>
+    <text x="14" y="110" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">cache: 'no-store' in memory.</text>
+  </g>
+
+  <!-- Node 4: Batch PATCH Loop -->
+  <g transform="translate(60, 255)">
+    <rect width="370" height="110" rx="12" fill="url(#cardBg)" stroke="#ef4444" stroke-width="1.5"/>
+    <rect x="12" y="12" width="210" height="22" rx="6" fill="#ef4444" fill-opacity="0.2"/>
+    <text x="117" y="27" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">PATCH /backend-api/conversation</text>
+    <text x="14" y="54" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">4. Paced Batch Loop (250ms delay)</text>
+    <text x="14" y="74" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">Sends { is_visible: false } or { is_archived: true } per ID.</text>
+    <text x="14" y="93" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">Retries on HTTP 429 (2s backoff) · Supports Stop button.</text>
+  </g>
+
+  <!-- Node 5: Cleanup & DOM Sync -->
+  <g transform="translate(490, 255)">
+    <rect width="350" height="110" rx="12" fill="url(#cardBg)" stroke="#a855f7" stroke-width="1.5"/>
+    <rect x="12" y="12" width="150" height="22" rx="6" fill="#a855f7" fill-opacity="0.2"/>
+    <text x="87" y="27" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11" font-weight="700">finally { token = null }</text>
+    <text x="14" y="54" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">5. DOM Cleanup &amp; Token Wipe</text>
+    <text x="14" y="74" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">Removes deleted rows from sidebar &amp; updates progress.</text>
+    <text x="14" y="93" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11.5">Clears token from memory immediately when done.</text>
+  </g>
+</svg>

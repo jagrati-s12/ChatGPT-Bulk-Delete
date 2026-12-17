@@ -25,6 +25,20 @@
 
 ---
 
+## ⚙️ How the Code Works (Animated Flow)
+
+<div align="center">
+
+![ChatGPT Bulk Delete Code Flow](assets/architecture.svg)
+
+</div>
+
+1. **Click-to-Activate (`background.js`)**: Listening on `chrome.action.onClicked`, it checks `ALLOWED_ORIGINS` (`chatgpt.com` / `chat.openai.com`) and injects `styles.css` + `content.js` only into that active tab using `activeTab` + `scripting`.
+2. **UI & Selection (`content.js`)**: Finds the visible sidebar container (or mounts a floating fallback), injects checkboxes onto `a[href*="/c/"]` links outside `<main>`, and stores valid IDs in a `Set` (`selectedIds`).
+3. **Auth & Batch API (`runBatch`)**: After two-click inline confirmation, `fetchAccessToken()` fetches `/api/auth/session` (`cache: 'no-store'`), sends `PATCH /backend-api/conversation/{id}` with a `250ms` delay (`2s` backoff on `429`), removes deleted items from the sidebar, and wipes `token = null` in `finally`.
+
+---
+
 ## 🚀 Features
 
 | Feature | What it does |
@@ -61,28 +75,13 @@
 
 ---
 
-## 🧪 Development & Tests
-
-Run the automated security/manifest tests:
-
-```bash
-node --test
-```
-
-Build a clean runtime `.zip` (optional):
-
-```powershell
-./package.ps1
-```
-
----
-
 ## 📁 Project Structure
 
 ```text
 ├── assets/
 │   ├── banner.svg          # Animated hero banner
-│   └── demo.svg            # Animated workflow preview
+│   ├── demo.svg            # Animated workflow preview
+│   └── architecture.svg    # Animated code-flow diagram
 ├── icons/                  # 16x16, 48x48, 128x128 extension icons
 ├── test/
 │   └── security.test.mjs   # Manifest & static security tests
@@ -90,7 +89,17 @@ Build a clean runtime `.zip` (optional):
 ├── content.js              # Sidebar selection UI & batch API runner
 ├── styles.css              # Extension UI styles
 ├── manifest.json           # Manifest V3 config
-├── package.ps1             # Runtime zip packager
 ├── PRIVACY.md              # Privacy policy
 └── SECURITY.md             # Security notes
 ```
+
+<details>
+<summary>🛠️ For Developers (Running Tests)</summary>
+
+Run the automated manifest and static security checks with Node.js:
+
+```bash
+node --test
+```
+
+</details>
